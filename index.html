@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Rockland Christian College - Excellence in Education</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light !important;
+        }
+
+        html {
+            background-color: transparent !important;
+            color-scheme: light !important;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: transparent;
+            color: #2C2A29;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: #1E2A2E;
+            color: #E8DFD3;
+            padding: 10px 0;
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-bar .contact-info span {
+            margin-right: 28px;
+        }
+
+        .top-bar .contact-info i {
+            margin-right: 6px;
+            color: #D4A373;
+        }
+
+        .top-bar .social-links a {
+            color: #E8DFD3;
+            margin-left: 18px;
+            transition: 0.2s;
+        }
+
+        .top-bar .social-links a:hover {
+            color: #D4A373;
+        }
+
+        /* Header */
+        .main-nav {
+            background-color: #ffffff !important;
+            background: #ffffff !important;
+            color-scheme: light !important;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-right: auto;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 2px solid #D32F2F;
+            padding: 2px;
+        }
+
+        .logo-text h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            font-family: 'Cormorant Garamond', serif;
+            color: #4169E1;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-weight: 400;
+            color: #4169E1;
+        }
+
+        .logo-text p {
+            font-size: 0.6rem;
+            letter-spacing: 1.5px;
+            color: #4169E1;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-left: 0;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            font-weight: 700;
+            color: #4169E1;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4169E1;
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #4169E1;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a.active {
+            color: #4169E1;
+        }
+
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .btn-book {
+            background: #4169E1;
+            color: white !important;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(65, 105, 225, 0.2);
+        }
+
+        .btn-book:hover {
+            background: #2A4FBF;
+            transform: translateY(-2px);
+        }
+
+        .btn-book::after {
+            display: none !important;
+        }
+
+        /* Slideshow Background */
+        .slideshow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: -1;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 60px 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-tag {
+            background: rgba(30, 60, 114, 0.85);
+            display: inline-block;
+            padding: 6px 22px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+            line-height: 1.2;
+            word-wrap: break-word;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 32px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s backwards;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 14px 40px;
+            background: #1E3C72;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.4s backwards;
+            box-shadow: 0 4px 15px rgba(30, 60, 114, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #152C55;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 60, 114, 0.5);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 80px 0 60px;
+            position: relative;
+            z-index: 1;
+            background: rgba(253, 249, 243, 0.95);
+        }
+
+        /* Cards Section */
+        .cards-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(184, 115, 51, 0.1);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            border-color: rgba(184, 115, 51, 0.3);
+            background: #ffffff;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card-logo {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 2px solid #D32F2F;
+            padding: 4px;
+            margin-bottom: 15px;
+        }
+
+        .card-image {
+            margin-top: 15px;
+            height: 120px;
+            width: 100%;
+        }
+
+        .card h3 {
+            color: #3D5A3A;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #5A564F;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        /* Info Section */
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 35px 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(184, 115, 51, 0.08);
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .info-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-color: rgba(184, 115, 51, 0.2);
+        }
+
+        .info-box h3 {
+            color: #3D5A3A;
+            font-size: 1.4rem;
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .info-box p {
+            color: #5A564F;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box ul li {
+            color: #5A564F;
+            padding: 8px 0 8px 28px;
+            position: relative;
+            border-bottom: 1px solid rgba(184, 115, 51, 0.08);
+            font-size: 0.95rem;
+        }
+
+        .info-box ul li:last-child {
+            border-bottom: none;
+        }
+
+        .info-box ul li:before {
+            content: "✦";
+            color: #B87333;
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+        }
+
+        /* Image Banner */
+        .image-banner {
+            width: 100%;
+            height: 400px;
+            background: url('recent7.jpg') center/cover no-repeat;
+            border-radius: 24px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact Box */
+        .contact-box {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 35px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(184, 115, 51, 0.08);
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .contact-box:hover {
+            border-color: rgba(184, 115, 51, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-box h3 {
+            color: #3D5A3A;
+            font-size: 1.4rem;
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .contact-box p {
+            color: #5A564F;
+            line-height: 2;
+            font-size: 0.95rem;
+        }
+
+        .contact-box i {
+            color: #B87333;
+            width: 24px;
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1E2A2E;
+            color: #E0D6CB;
+            padding: 55px 0 25px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: #D4A373;
+            font-size: 1.1rem;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+            line-height: 1.8;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: #D4A373;
+        }
+
+        .footer-section .social-icons i {
+            font-size: 1.3rem;
+            margin-right: 15px;
+            transition: 0.3s;
+            color: #ccc;
+        }
+
+        .footer-section .social-icons i:hover {
+            color: #D4A373;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: heartPump 1.2s infinite ease-in-out;
+        }
+
+        @keyframes heartPump {
+            0% {
+                transform: scale(1);
+                filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            }
+
+            25% {
+                transform: scale(1.12);
+                filter: drop-shadow(0 6px 14px rgba(220, 20, 60, 0.5));
+            }
+
+            35% {
+                transform: scale(1.08);
+            }
+
+            45% {
+                transform: scale(1.15);
+                filter: drop-shadow(0 8px 18px rgba(220, 20, 60, 0.7));
+            }
+
+            55% {
+                transform: scale(1.05);
+            }
+
+            65% {
+                transform: scale(1.12);
+            }
+
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            }
+        }
+
+        .whatsapp-float img {
+            width: 65px;
+            height: 65px;
+            display: block;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            transition: 0.2s;
+            background: white;
+            padding: 0;
+            object-fit: cover;
+        }
+
+        .whatsapp-float::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            border-radius: 50%;
+            background: rgba(37, 211, 102, 0.3);
+            animation: ripple 1.5s infinite;
+            z-index: -1;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        .whatsapp-float:hover {
+            animation: none;
+            transform: scale(1.05);
+        }
+
+        .whatsapp-float:hover::before {
+            animation: none;
+        }
+
+        /* Force light theme stability against browser forced dark modes */
+        @media (prefers-color-scheme: dark) {
+
+            html,
+            body {
+                background-color: transparent !important;
+                color: #2C2A29 !important;
+                -webkit-text-fill-color: #2C2A29 !important;
+            }
+
+            .main-nav {
+                background-color: #ffffff !important;
+                background: #ffffff !important;
+                color-scheme: light !important;
+                forced-color-adjust: none;
+            }
+
+            .top-bar {
+                background: #1E2A2E !important;
+                color: #E8DFD3 !important;
+                forced-color-adjust: none;
+            }
+
+            .logo-text h1,
+            .logo-text span,
+            .logo-text p,
+            .nav-menu a,
+            .nav-menu a.active {
+                color: #4169E1 !important;
+                -webkit-text-fill-color: #4169E1 !important;
+            }
+
+            .btn-book {
+                background: #4169E1 !important;
+                color: #ffffff !important;
+                -webkit-text-fill-color: #ffffff !important;
+            }
+
+            .main-content {
+                background: rgba(253, 249, 243, 0.95) !important;
+                color: #2C2A29 !important;
+                -webkit-text-fill-color: #2C2A29 !important;
+            }
+
+            .card,
+            .info-box,
+            .contact-box {
+                background: rgba(255, 255, 255, 0.85) !important;
+                color: #2C2A29 !important;
+                -webkit-text-fill-color: #2C2A29 !important;
+                forced-color-adjust: none;
+            }
+
+            .card h3,
+            .info-box h3,
+            .contact-box h3 {
+                color: #3D5A3A !important;
+                -webkit-text-fill-color: #3D5A3A !important;
+            }
+
+            .card p,
+            .info-box p,
+            .contact-box p,
+            .info-box ul li {
+                color: #5A564F !important;
+                -webkit-text-fill-color: #5A564F !important;
+            }
+
+            .card-image {
+                background-color: #e0d8cf !important;
+            }
+
+            .image-banner {
+                background-color: #D4C5B0 !important;
+            }
+
+            footer {
+                background: #1E2A2E !important;
+                color: #E0D6CB !important;
+                forced-color-adjust: none;
+            }
+
+            footer h4 {
+                color: #D4A373 !important;
+                -webkit-text-fill-color: #D4A373 !important;
+            }
+
+            footer p,
+            footer a {
+                color: #ccc !important;
+                -webkit-text-fill-color: #ccc !important;
+            }
+
+            .whatsapp-float img {
+                background: white !important;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1E2A2E;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D4A373;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B87333;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cards-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .info-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .image-banner {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+                padding: 12px 0;
+            }
+
+            .logo {
+                margin-right: 0;
+                justify-content: center;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .top-bar {
+                padding: 8px 0;
+            }
+
+            .top-bar .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .top-bar .contact-info span {
+                margin-right: 0;
+                display: block;
+                margin-bottom: 4px;
+                font-size: 0.75rem;
+            }
+
+            .top-bar .social-links {
+                display: flex;
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .top-bar .social-links a {
+                margin-left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero {
+                min-height: 70vh;
+            }
+
+            .cards-section {
+                grid-template-columns: 1fr;
+            }
+
+            .card-image {
+                height: 180px;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .nav-menu {
+                justify-content: center;
+                gap: 0.6rem;
+                flex-wrap: wrap;
+                padding: 0;
+            }
+
+            .nav-menu li {
+                margin: 0;
+            }
+
+            .nav-menu a {
+                font-size: 0.8rem;
+            }
+
+            .btn-book {
+                margin-top: 4px;
+            }
+
+            .whatsapp-float img {
+                width: 55px;
+                height: 55px;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .logo-text p {
+                font-size: 0.55rem;
+            }
+
+            .image-banner {
+                height: 200px;
+            }
+
+            .contact-box p {
+                font-size: 0.88rem;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+
+            .info-box ul li {
+                font-size: 0.88rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero p {
+                font-size: 0.88rem;
+            }
+
+            .hero {
+                min-height: 60vh;
+                padding: 30px 0;
+            }
+
+            .hero-tag {
+                font-size: 0.65rem;
+                padding: 5px 16px;
+            }
+
+            .card {
+                padding: 22px 14px;
+            }
+
+            .card h3 {
+                font-size: 1.05rem;
+            }
+
+            .card p {
+                font-size: 0.82rem;
+            }
+
+            .card-image {
+                height: 150px;
+            }
+
+            .card-logo {
+                width: 50px;
+                height: 50px;
+            }
+
+            .info-box {
+                padding: 20px 16px;
+            }
+
+            .info-box h3 {
+                font-size: 1.15rem;
+            }
+
+            .info-box p {
+                font-size: 0.84rem;
+            }
+
+            .info-box ul li {
+                font-size: 0.82rem;
+                padding: 6px 0 6px 22px;
+            }
+
+            .contact-box {
+                padding: 20px 16px;
+            }
+
+            .contact-box h3 {
+                font-size: 1.15rem;
+            }
+
+            .contact-box p {
+                font-size: 0.8rem;
+                line-height: 1.8;
+            }
+
+            .logo-text h1 {
+                font-size: 1.3rem;
+            }
+
+            .logo-text p {
+                font-size: 0.5rem;
+            }
+
+            .logo img {
+                width: 36px;
+                height: 36px;
+            }
+
+            .image-banner {
+                height: 160px;
+            }
+
+            .cta-button {
+                padding: 11px 28px;
+                font-size: 0.85rem;
+            }
+
+            .main-content {
+                padding: 40px 0 30px;
+            }
+
+            .footer-section h4 {
+                font-size: 1rem;
+            }
+
+            .footer-section p,
+            .footer-section a {
+                font-size: 0.82rem;
+            }
+
+            .footer-content {
+                gap: 25px;
+            }
+
+            .top-bar .contact-info span {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                padding: 0 12px;
+            }
+
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .hero p {
+                font-size: 0.82rem;
+            }
+
+            .nav-menu {
+                gap: 0.4rem;
+            }
+
+            .nav-menu a {
+                font-size: 0.72rem;
+            }
+
+            .btn-book {
+                padding: 6px 14px;
+                font-size: 0.72rem;
+            }
+
+            .cards-section {
+                gap: 14px;
+            }
+
+            .info-section {
+                gap: 14px;
+            }
+
+            .card-image {
+                height: 130px;
+            }
+
+            .logo-text h1 {
+                font-size: 1.05rem;
+            }
+
+            .logo img {
+                width: 30px;
+                height: 30px;
+            }
+
+            .card-logo {
+                width: 42px;
+                height: 42px;
+            }
+
+            .contact-box p {
+                font-size: 0.75rem;
+            }
+
+            .info-box p {
+                font-size: 0.78rem;
+            }
+
+            .info-box ul li {
+                font-size: 0.76rem;
+            }
+
+            .card {
+                padding: 18px 12px;
+            }
+
+            .info-box {
+                padding: 16px 12px;
+            }
+
+            .contact-box {
+                padding: 16px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+
+
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <img src="logo.jpg" alt="Rockland Christian College Logo" onerror="this.style.display='none'">
+                    <div class="logo-text">
+                        <h1>Rockland <span>Christian College</span></h1>
+                        <p>INVEST IN EDUCATION ASSET WITHOUT RISK</p>
+                    </div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#academics">Academics</a></li>
+                    <li><a href="#admissions">Admissions</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#contact" class="btn-book">Enroll Now →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Slideshow Background -->
+    <div class="slideshow-container">
+        <div class="slide active" style="background-image: url('recent2.jpg');"></div>
+        <div class="slide" style="background-image: url('recent13.jpg');"></div>
+        <div class="slide" style="background-image: url('recent3.jpg');"></div>
+        <div class="slide" style="background-image: url('recent4.jpg');"></div>
+        <div class="slide" style="background-image: url('recent5.jpg');"></div>
+        <div class="slide" style="background-image: url('recent6.jpg');"></div>
+        <div class="slide" style="background-image: url('recent7.jpg');"></div>
+        <div class="slide" style="background-image: url('recent8.jpg');"></div>
+        <div class="slide" style="background-image: url('recent9.jpg');"></div>
+        <div class="slide" style="background-image: url('recent10.jpg');"></div>
+        <div class="slide" style="background-image: url('recent11.jpg');"></div>
+        <div class="slide" style="background-image: url('recent12.jpg');"></div>
+    </div>
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-tag">WELCOME TO ROCKLAND</div>
+            <h1>Invest in Education Without Risk</h1>
+            <p>Nurturing Minds, Transforming Lives Through Academic Rigor and Christian Values</p>
+            <a href="#about" class="cta-button">Discover More</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+
+            <!-- Cards Section -->
+            <div class="cards-section">
+                <div class="card">
+                    <img src="logo.jpg" alt="Rockland Christian College" class="card-logo">
+                    <h3>Academic Excellence</h3>
+                    <p>Providing quality education with modern teaching methodologies and dedicated faculty.</p>
+                    <div class="card-image" style="background: url('recent1.jpg') center/cover; border-radius: 12px;">
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="logo.jpg" alt="Rockland Christian College" class="card-logo">
+                    <h3>Christian Values</h3>
+                    <p>Building character through faith-based education and moral development.</p>
+                    <div class="card-image" style="background: url('recent2.jpg') center/cover; border-radius: 12px;">
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="logo.jpg" alt="Rockland Christian College" class="card-logo">
+                    <h3>Extra Curricular</h3>
+                    <p>Sports, arts, and clubs that develop well-rounded students.</p>
+                    <div class="card-image" style="background: url('recent14.jpg') center/cover; border-radius: 12px;">
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="logo.jpg" alt="Rockland Christian College" class="card-logo">
+                    <h3>Modern Facilities</h3>
+                    <p>State-of-the-art classrooms, labs, and technology integration.</p>
+                    <div class="card-image" style="background: url('recent4.jpg') center/cover; border-radius: 12px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Banner -->
+            <div class="image-banner"></div>
+
+            <!-- Info Section -->
+            <div class="info-section">
+                <div class="info-box" id="about">
+                    <h3>Our Vision</h3>
+                    <p>To be a school of choice in Zimbabwe and Africa excelling in academic, technical, sporting and
+                        cultural activities in a dynamic Christian environment with equality resources and information.
+                    </p>
+                </div>
+
+                <div class="info-box" id="mission">
+                    <h3>Mission Statement</h3>
+                    <p>Rockland Christian College strives to achieve what is embodied in two arms of the school motto
+                        "Invest in education an asset without risk". It depends, for its success, on the team work based
+                        on the active participation and total unwavering support from all stakeholders being the staff,
+                        students, parents and the community at large.</p>
+                    <ul>
+                        <li>To foster a conducive learning and teaching environment</li>
+                        <li>To meet and exceed students' expectations with quality and relevant knowledge and skills in
+                            academic, technical, sporting and cultural disciplines to achieve golden excellent results
+                            enabling students to be marketable and self-reliant so that they can achieve outstanding
+                            success in life</li>
+                        <li>To empower students' needs to learning and diversification</li>
+                        <li>To cultivate moral and spiritual uprightness</li>
+                        <li>To initiate hard work, discipline, high moral and spiritual values and social responsibility
+                            based on Christianity values and norms</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" id="values">
+                    <h3>Core Values</h3>
+                    <ul>
+                        <li>Hard Work</li>
+                        <li>Discipline</li>
+                        <li>Mutual Respect</li>
+                        <li>Unity</li>
+                        <li>Diligence</li>
+                        <li>Integrity</li>
+                        <li>Diversity</li>
+                        <li>Transparency</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" id="academics">
+                    <h3>Academics & Programs</h3>
+                    <ul>
+                        <li>Early Childhood Education</li>
+                        <li>Primary School Program</li>
+                        <li>High School Curriculum</li>
+                        <li>STEM Education Initiative</li>
+                        <li>Arts & Humanities</li>
+                        <li>Christian Religious Studies</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" id="admissions">
+                    <h3>Admissions</h3>
+                    <p><strong>Open Enrollment for 2025!</strong></p>
+                    <p>Join our nurturing community of learners. Limited seats available for all grades.</p>
+                    <br>
+                    <p><strong>Requirements:</strong></p>
+                    <ul>
+                        <li>Previous school records</li>
+                        <li>Birth certificate</li>
+                        <li>Entrance assessment</li>
+                        <li>Interview with parents</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="contact-box" id="contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 6554 Westlea, Harare</p>
+                <p><i class="fas fa-phone-alt"></i> Phone: +263787345405 / +263775091467 / +263785612867</p>
+                <p><i class="fas fa-envelope"></i> Emails: makondesamacdonald@gmail.com /
+                    gamuchiraitinotendamabvundwi@gmail.com</p>
+                <p><i class="fas fa-clock"></i> Office Hours: Monday - Friday, 8:00 AM - 4:00 PM</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/263785612867" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
+        <img src="whatsapp.png" alt="Chat with us on WhatsApp"
+            onerror="this.onerror=null; this.src='https://placehold.co/65x65/25D366/FFFFFF?text=WA'">
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Rockland Christian College</h4>
+                    <p>Invest in Education Without Risk</p>
+                    <p>Est. 2011</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <p><a href="#home">Home</a></p>
+                    <p><a href="#about">About Us</a></p>
+                    <p><a href="#academics">Academics</a></p>
+                    <p><a href="#admissions">Admissions</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <i class="fab fa-facebook-f"></i>
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <p style="margin-top: 10px;">@RocklandCollege</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates</p>
+                    <p style="margin-top: 10px; color: #D4A373;"><i class="fas fa-envelope"></i> Enter your email</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Rockland Christian College. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Slideshow
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+        let slideshowInterval;
+
+        function showSlide(index) {
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            if (slides[index]) {
+                slides[index].classList.add('active');
+            }
+        }
+
+        showSlide(0);
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function startSlideshow() {
+            if (slideshowInterval) clearInterval(slideshowInterval);
+            slideshowInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopSlideshow() {
+            clearInterval(slideshowInterval);
+        }
+
+        startSlideshow();
+
+        // Pause on hover
+        const mainContent = document.querySelector('.main-content');
+        if (mainContent) {
+            mainContent.addEventListener('mouseenter', stopSlideshow);
+            mainContent.addEventListener('mouseleave', startSlideshow);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === "#") return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .info-box, .contact-box, .image-banner').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // WhatsApp image fallback
+        const waImg = document.querySelector('.whatsapp-float img');
+        if (waImg) {
+            waImg.addEventListener('error', function () {
+                if (!this.src.includes('placehold.co')) {
+                    this.src = 'https://placehold.co/65x65/25D366/FFFFFF?text=WA';
+                }
+            });
+        }
+
+        // Image fallbacks for all dynamic background images
+        const allBgDivs = document.querySelectorAll('[style*="background-image"]');
+        allBgDivs.forEach(div => {
+            const style = div.style.backgroundImage;
+            if (style && !style.includes('placehold')) {
+                const imgUrl = style.match(/url\(["']?(.*?)["']?\)/);
+                if (imgUrl && imgUrl[1]) {
+                    const testImg = new Image();
+                    testImg.onerror = () => {
+                        div.style.backgroundImage = "url('https://placehold.co/800x600/D4C5B0/7A5B3A?text=Rockland+College')";
+                    };
+                    testImg.src = imgUrl[1];
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
